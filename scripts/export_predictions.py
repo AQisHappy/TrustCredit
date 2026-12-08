@@ -34,7 +34,7 @@ def main():
     out = pd.DataFrame({"sample_id": frame[args.id_column], "y_true": y, "probability": p,
                         "model_id": args.model_id, "split": args.split})
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    out.to_csv(args.output, index=False, encoding="utf-8-sig")
+    out.to_csv(args.output, index=False, encoding="utf-8-sig", lineterminator="\n")
     print(f"Exported {len(out)} {args.split} rows to {args.output}")
 
 

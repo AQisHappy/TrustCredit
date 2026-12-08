@@ -55,7 +55,7 @@ def main():
         raise ValueError("Conf-Cal threshold differs from the reference freeze record")
     preds = policy_table(va.ID, evaluation.probability, calibrator=cal,
                          source="member1_reference_validation", model=model_id)
-    audit_fairness(va, preds).to_csv(output / "fairness_validation.csv", index=False)
+    audit_fairness(va, preds).to_csv(output / "fairness_validation.csv", index=False, lineterminator="\n")
     print("Fairness integration passed; outputs use member 1 reference model and Validation only.")
 
 

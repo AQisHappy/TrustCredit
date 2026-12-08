@@ -112,8 +112,8 @@ def run(conf, evaluation, output, config, *, demo, metadata):
         c = Costs(base.c_fn, base.c_fp, base.c_review, error)
         rows.extend(dict(r, experiment="review_error") for r in evaluate(c, config["alpha"]))
     sensitivity = pd.DataFrame(rows)
-    comparison.to_csv(output / "decision_comparison.csv", index=False, encoding="utf-8-sig")
-    sensitivity.to_csv(output / "sensitivity_analysis.csv", index=False, encoding="utf-8-sig")
+    comparison.to_csv(output / "decision_comparison.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
+    sensitivity.to_csv(output / "sensitivity_analysis.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     engine = DecisionEngine(calibrator, base, config["alpha"])
     decisions = []
     for strategy in STRATEGIES:
@@ -126,7 +126,7 @@ def run(conf, evaluation, output, config, *, demo, metadata):
         out["source"] = source
         out["model"] = metadata["model_id"]
         decisions.append(out)
-    pd.concat(decisions, ignore_index=True).to_csv(output / "customer_decisions.csv", index=False, encoding="utf-8-sig")
+    pd.concat(decisions, ignore_index=True).to_csv(output / "customer_decisions.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     calibrator.save(output / "conformal_config.json")
     if not demo and metadata["evaluation_split"] == "test":
         calibrator.save(ROOT / "artifacts/conformal_config.json")
@@ -139,9 +139,9 @@ def run(conf, evaluation, output, config, *, demo, metadata):
         "review_error_model": "Symmetric true-label flip; expected loss, not random draws. S2 adapts its expected review cost.",
         "sensitivity_rows": len(sensitivity),
     }
-    (output / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    (output / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     if demo:
-        (output / "SYNTHETIC_DEMO_ONLY.txt").write_text("全部输入为随机模拟概率和标签。仅用于工程验证，不得用作真实信用数据的实验结论。\n", encoding="utf-8")
+        (output / "SYNTHETIC_DEMO_ONLY.txt").write_text("全部输入为随机模拟概率和标签。仅用于工程验证，不得用作真实信用数据的实验结论。\n", encoding="utf-8", newline="\n")
     print(comparison[["strategy", "total_loss", "review_rate", "coverage"]].to_string(index=False))
     print(f"Saved {len(comparison)} comparison rows and {len(sensitivity)} sensitivity rows to {output}")
     return comparison, sensitivity
