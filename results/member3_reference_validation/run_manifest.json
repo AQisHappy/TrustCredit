@@ -1,0 +1,46 @@
+{
+  "model_id": "member1_reference_b60d028baa49dbdf23c4658854245a8d3e0856c8ec576562e0ca57f984970cce",
+  "source": "member1_reference_validation",
+  "evaluation_split": "validation",
+  "reference_model_sha256": "b60d028baa49dbdf23c4658854245a8d3e0856c8ec576562e0ca57f984970cce",
+  "conf_cal_sha256": "b7efbd7da4f9e690c1e07aeeb35d31811e0e37f20f78548d09601dd15b2330e7",
+  "evaluation_sha256": "05474f3c5b0f6946ed17050fdefa0c7d07b24be335aece061a5044f7ae85511c",
+  "not_team_final": true,
+  "config": {
+    "alpha": 0.1,
+    "c_fn": 5.0,
+    "c_fp": 1.0,
+    "c_review": 0.2,
+    "review_error": 0.0,
+    "sensitivity_fn_fp_ratios": [
+      2,
+      5,
+      10
+    ],
+    "sensitivity_review_costs": [
+      0.1,
+      0.2,
+      0.5
+    ],
+    "sensitivity_alphas": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "sensitivity_review_errors": [
+      0.0,
+      0.05,
+      0.1
+    ],
+    "seed": 42
+  },
+  "calibration_n": 3000,
+  "evaluation_n": 3000,
+  "python": "3.14.7",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "config_sha256": "6bb74e27e51a7a56e4189ffef88d2157c0ba57f6a57f86b63f25bb53dc6dca5a",
+  "review_error_model": "Symmetric true-label flip; expected loss, not random draws. S2 adapts its expected review cost.",
+  "sensitivity_rows": 60
+}

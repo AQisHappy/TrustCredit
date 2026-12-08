@@ -1,0 +1,12 @@
+{
+  "alpha": 0.1,
+  "c_fn": 5.0,
+  "c_fp": 1.0,
+  "c_review": 0.2,
+  "review_error": 0.0,
+  "sensitivity_fn_fp_ratios": [2, 5, 10],
+  "sensitivity_review_costs": [0.1, 0.2, 0.5],
+  "sensitivity_alphas": [0.05, 0.1, 0.2],
+  "sensitivity_review_errors": [0.0, 0.05, 0.1],
+  "seed": 42
+}

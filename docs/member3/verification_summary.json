@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-08",
+  "upstream_commit": "eacd69f",
+  "pytest_passed": 98,
+  "subtests_passed": 29,
+  "data_verification": "passed",
+  "synthetic_demo": "passed",
+  "reference_validation": "passed",
+  "reference_validation_n": 3000,
+  "reference_conf_cal_n": 3000,
+  "fairness_rows": 76,
+  "production_test_experiment_run": false
+}
