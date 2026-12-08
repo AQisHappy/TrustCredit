@@ -1,0 +1,10 @@
+{
+  "source": "reference_audit",
+  "n_test": 3000,
+  "conformal_q": 0.7324703491655357,
+  "alpha": 0.1,
+  "coverage": 0.9003333333333333,
+  "mean_set_size": 1.2253333333333334,
+  "test_predictions_sha256": "9d2d0c58cce7901cf53c3094e63214710b5665ee31bbae0bc16eafa61e7f0d3c",
+  "caveat": "Real reference results, not team final integrated predictions. Review outcomes are not observed."
+}

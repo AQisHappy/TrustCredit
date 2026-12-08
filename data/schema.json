@@ -1,0 +1,399 @@
+{
+  "schema_version": "1.0",
+  "dataset": {
+    "name": "UCI Default of Credit Card Clients",
+    "doi": "10.24432/C55S3H",
+    "source_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "download_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "license": "CC BY 4.0",
+    "citation": "Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H",
+    "population_note": "2005年中国台湾地区信用卡客户；课程研究数据，不能代表当前金融市场。",
+    "rows": 30000
+  },
+  "format": {
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "raw_columns": [
+      "ID",
+      "LIMIT_BAL",
+      "SEX",
+      "EDUCATION",
+      "MARRIAGE",
+      "AGE",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6",
+      "BILL_AMT1",
+      "BILL_AMT2",
+      "BILL_AMT3",
+      "BILL_AMT4",
+      "BILL_AMT5",
+      "BILL_AMT6",
+      "PAY_AMT1",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "PAY_AMT4",
+      "PAY_AMT5",
+      "PAY_AMT6",
+      "y"
+    ],
+    "target": "y",
+    "sample_id": "ID",
+    "amount_unit": "NT$"
+  },
+  "model_input": {
+    "raw_financial_features": [
+      "LIMIT_BAL",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6",
+      "BILL_AMT1",
+      "BILL_AMT2",
+      "BILL_AMT3",
+      "BILL_AMT4",
+      "BILL_AMT5",
+      "BILL_AMT6",
+      "PAY_AMT1",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "PAY_AMT4",
+      "PAY_AMT5",
+      "PAY_AMT6"
+    ],
+    "derived_features": [
+      "recent_utilization",
+      "avg_utilization",
+      "max_delay",
+      "delay_count",
+      "avg_payment",
+      "payment_bill_proxy"
+    ],
+    "raw_feature_count": 19,
+    "complete_feature_count": 25,
+    "excluded_columns": [
+      "ID",
+      "y",
+      "SEX",
+      "AGE",
+      "EDUCATION",
+      "MARRIAGE"
+    ],
+    "feature_function": "src.features.build_features(X_raw) -> pandas.DataFrame",
+    "input_contract": "支持单条dict/Series、批量DataFrame；原始金融字段必须齐全且为有限数值；LIMIT_BAL>0，否则抛ValueError。额外ID/y/人口字段不会进入输出。",
+    "output_order": "先19个原始金融特征，再依上述顺序追加6个衍生特征"
+  },
+  "preprocessing": {
+    "fitted_statistics": "本模块无拟合统计量；后续填补/标准化等必须只fit Train",
+    "nonpositive_credit_limit": "拒绝输入，抛ValueError",
+    "ratio_safeguard": "payment_bill_proxy分母下限为1 NT$；没有使用任何样本统计量",
+    "negative_bills": "原始账单原样保留；仅计算使用率/代理指标的分子时对各月账单取max(value,0)",
+    "negative_status_codes": "原样保留；max_delay最低0，delay_count只统计>0",
+    "utilization_upper_bound": "不截断到1；超额度使用水平保留",
+    "missing_values": "官方原始数据无缺失；若发现缺失/无穷/非数值则停止并检查，不静默删除或填补",
+    "undocumented_demographics": "保留0/5/6等原始编码；展示时说明Unknown，不使用全数据频率或目标均值映射"
+  },
+  "splits": {
+    "seed": 42,
+    "stratified_on": "y",
+    "method": "按ID排序后，依次分出Test=10%、Validation=剩余1/9、Conf-Cal=剩余1/8、Prob-Cal=剩余1/7，余下Train；每次random_state=42",
+    "files": {
+      "train": 18000,
+      "prob_cal": 3000,
+      "conf_cal": 3000,
+      "validation": 3000,
+      "test": 3000
+    },
+    "manifest": "data/processed/split_manifest.json",
+    "immutable_rule": "已有分割默认只验证哈希与固定结果；重划必须显式--overwrite并由全组同步。",
+    "test_rule": "模型、主要参数与算法冻结后统一测试；Test不得用于训练、拟合、阈值选择或调参"
+  },
+  "columns": [
+    {
+      "name": "ID",
+      "role": "tracking_only",
+      "unit": "none",
+      "dtype": "int64",
+      "description": "原始客户编号，仅作追踪与关联，不进入模型。",
+      "valid_values": "唯一正整数"
+    },
+    {
+      "name": "LIMIT_BAL",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "信用额度；保持原始金额单位。",
+      "valid_values": "正整数"
+    },
+    {
+      "name": "SEX",
+      "role": "audit_only",
+      "unit": "code",
+      "unknown": "保留未说明编码并标为Unknown",
+      "dtype": "int64",
+      "description": "原始数据记录的性别编码。",
+      "valid_values": {
+        "1": "男性",
+        "2": "女性"
+      }
+    },
+    {
+      "name": "EDUCATION",
+      "role": "audit_only",
+      "unit": "code",
+      "unknown": "0、5、6未在UCI字段说明中定义；保留，不擅自重编码",
+      "dtype": "int64",
+      "description": "教育程度。",
+      "valid_values": {
+        "1": "研究生",
+        "2": "大学",
+        "3": "高中",
+        "4": "其他"
+      }
+    },
+    {
+      "name": "MARRIAGE",
+      "role": "audit_only",
+      "unit": "code",
+      "unknown": "0未在UCI字段说明中定义；保留",
+      "dtype": "int64",
+      "description": "婚姻状况。",
+      "valid_values": {
+        "1": "已婚",
+        "2": "单身",
+        "3": "其他"
+      }
+    },
+    {
+      "name": "AGE",
+      "role": "audit_only",
+      "unit": "year",
+      "dtype": "int64",
+      "description": "年龄；年龄分组只用于公平性审计。",
+      "valid_values": "正整数"
+    },
+    {
+      "name": "PAY_0",
+      "role": "financial_predictor",
+      "unit": "code",
+      "unknown": "-2和0在原始数据中存在，但UCI字段文字说明未明确其含义；原样保留，不当作缺失或逾期。",
+      "dtype": "int64",
+      "description": "2005年9月的还款状态；PAY_0是最近一期，原始数据没有PAY_1。",
+      "valid_values": "整数[-2,9]；-1按时还款；1..8为逾期月数；9为9个月及以上"
+    },
+    {
+      "name": "PAY_2",
+      "role": "financial_predictor",
+      "unit": "code",
+      "unknown": "-2和0在原始数据中存在，但UCI字段文字说明未明确其含义；原样保留，不当作缺失或逾期。",
+      "dtype": "int64",
+      "description": "2005年8月的还款状态；PAY_0是最近一期，原始数据没有PAY_1。",
+      "valid_values": "整数[-2,9]；-1按时还款；1..8为逾期月数；9为9个月及以上"
+    },
+    {
+      "name": "PAY_3",
+      "role": "financial_predictor",
+      "unit": "code",
+      "unknown": "-2和0在原始数据中存在，但UCI字段文字说明未明确其含义；原样保留，不当作缺失或逾期。",
+      "dtype": "int64",
+      "description": "2005年7月的还款状态；PAY_0是最近一期，原始数据没有PAY_1。",
+      "valid_values": "整数[-2,9]；-1按时还款；1..8为逾期月数；9为9个月及以上"
+    },
+    {
+      "name": "PAY_4",
+      "role": "financial_predictor",
+      "unit": "code",
+      "unknown": "-2和0在原始数据中存在，但UCI字段文字说明未明确其含义；原样保留，不当作缺失或逾期。",
+      "dtype": "int64",
+      "description": "2005年6月的还款状态；PAY_0是最近一期，原始数据没有PAY_1。",
+      "valid_values": "整数[-2,9]；-1按时还款；1..8为逾期月数；9为9个月及以上"
+    },
+    {
+      "name": "PAY_5",
+      "role": "financial_predictor",
+      "unit": "code",
+      "unknown": "-2和0在原始数据中存在，但UCI字段文字说明未明确其含义；原样保留，不当作缺失或逾期。",
+      "dtype": "int64",
+      "description": "2005年5月的还款状态；PAY_0是最近一期，原始数据没有PAY_1。",
+      "valid_values": "整数[-2,9]；-1按时还款；1..8为逾期月数；9为9个月及以上"
+    },
+    {
+      "name": "PAY_6",
+      "role": "financial_predictor",
+      "unit": "code",
+      "unknown": "-2和0在原始数据中存在，但UCI字段文字说明未明确其含义；原样保留，不当作缺失或逾期。",
+      "dtype": "int64",
+      "description": "2005年4月的还款状态；PAY_0是最近一期，原始数据没有PAY_1。",
+      "valid_values": "整数[-2,9]；-1按时还款；1..8为逾期月数；9为9个月及以上"
+    },
+    {
+      "name": "BILL_AMT1",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年9月账单金额。",
+      "valid_values": "整数，允许负数和0；负数不是自动删除依据"
+    },
+    {
+      "name": "BILL_AMT2",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年8月账单金额。",
+      "valid_values": "整数，允许负数和0；负数不是自动删除依据"
+    },
+    {
+      "name": "BILL_AMT3",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年7月账单金额。",
+      "valid_values": "整数，允许负数和0；负数不是自动删除依据"
+    },
+    {
+      "name": "BILL_AMT4",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年6月账单金额。",
+      "valid_values": "整数，允许负数和0；负数不是自动删除依据"
+    },
+    {
+      "name": "BILL_AMT5",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年5月账单金额。",
+      "valid_values": "整数，允许负数和0；负数不是自动删除依据"
+    },
+    {
+      "name": "BILL_AMT6",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年4月账单金额。",
+      "valid_values": "整数，允许负数和0；负数不是自动删除依据"
+    },
+    {
+      "name": "PAY_AMT1",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年9月还款金额。",
+      "valid_values": "非负整数"
+    },
+    {
+      "name": "PAY_AMT2",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年8月还款金额。",
+      "valid_values": "非负整数"
+    },
+    {
+      "name": "PAY_AMT3",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年7月还款金额。",
+      "valid_values": "非负整数"
+    },
+    {
+      "name": "PAY_AMT4",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年6月还款金额。",
+      "valid_values": "非负整数"
+    },
+    {
+      "name": "PAY_AMT5",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年5月还款金额。",
+      "valid_values": "非负整数"
+    },
+    {
+      "name": "PAY_AMT6",
+      "role": "financial_predictor",
+      "unit": "NT$",
+      "dtype": "int64",
+      "description": "2005年4月还款金额。",
+      "valid_values": "非负整数"
+    },
+    {
+      "name": "y",
+      "role": "target",
+      "unit": "binary",
+      "dtype": "int64",
+      "description": "次月是否违约；仅用于训练/评价，不进入模型输入。",
+      "valid_values": {
+        "0": "次月未违约",
+        "1": "次月违约"
+      }
+    }
+  ],
+  "derived_columns": [
+    {
+      "name": "recent_utilization",
+      "dtype": "float64",
+      "unit": "ratio",
+      "role": "derived_financial_predictor",
+      "description": "最近一期非负账单与信用额度之比。",
+      "formula": "max(BILL_AMT1,0)/LIMIT_BAL",
+      "valid_values": "finite real >=0; not capped at1"
+    },
+    {
+      "name": "avg_utilization",
+      "dtype": "float64",
+      "unit": "ratio",
+      "role": "derived_financial_predictor",
+      "description": "六个月平均非负账单与信用额度之比。",
+      "formula": "mean(max(BILL_AMTi,0), i=1..6)/LIMIT_BAL",
+      "valid_values": "finite real >=0; not capped at1"
+    },
+    {
+      "name": "max_delay",
+      "dtype": "int64",
+      "unit": "month_or_status_code",
+      "role": "derived_financial_predictor",
+      "description": "六个月最大逾期状态，最低为0。",
+      "formula": "max(0,PAY_0,PAY_2,PAY_3,PAY_4,PAY_5,PAY_6)",
+      "valid_values": "integer 0..9"
+    },
+    {
+      "name": "delay_count",
+      "dtype": "int64",
+      "unit": "month_count",
+      "role": "derived_financial_predictor",
+      "description": "六个月内还款状态大于0的月份数。",
+      "formula": "sum(PAY_j>0), j in [0,2,3,4,5,6]",
+      "valid_values": "integer 0..6"
+    },
+    {
+      "name": "avg_payment",
+      "dtype": "float64",
+      "unit": "NT$",
+      "role": "derived_financial_predictor",
+      "description": "六个月平均还款金额。",
+      "formula": "mean(PAY_AMTi, i=1..6)",
+      "valid_values": "finite real >=0"
+    },
+    {
+      "name": "payment_bill_proxy",
+      "dtype": "float64",
+      "unit": "ratio",
+      "role": "derived_financial_predictor",
+      "description": "历史平均还款相对平均非负账单规模的代理指标；不是实际账单还款比例。",
+      "formula": "mean(PAY_AMTi)/max(mean(max(BILL_AMTi,0)),1 NT$)",
+      "valid_values": "finite real >=0; denominator floor1 NT$"
+    }
+  ]
+}

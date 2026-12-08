@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "rows": 30000,
+  "columns": 25,
+  "missing_by_column": {
+    "ID": 0,
+    "LIMIT_BAL": 0,
+    "SEX": 0,
+    "EDUCATION": 0,
+    "MARRIAGE": 0,
+    "AGE": 0,
+    "PAY_0": 0,
+    "PAY_2": 0,
+    "PAY_3": 0,
+    "PAY_4": 0,
+    "PAY_5": 0,
+    "PAY_6": 0,
+    "BILL_AMT1": 0,
+    "BILL_AMT2": 0,
+    "BILL_AMT3": 0,
+    "BILL_AMT4": 0,
+    "BILL_AMT5": 0,
+    "BILL_AMT6": 0,
+    "PAY_AMT1": 0,
+    "PAY_AMT2": 0,
+    "PAY_AMT3": 0,
+    "PAY_AMT4": 0,
+    "PAY_AMT5": 0,
+    "PAY_AMT6": 0,
+    "y": 0
+  },
+  "dtypes": {
+    "ID": "int64",
+    "LIMIT_BAL": "int64",
+    "SEX": "int64",
+    "EDUCATION": "int64",
+    "MARRIAGE": "int64",
+    "AGE": "int64",
+    "PAY_0": "int64",
+    "PAY_2": "int64",
+    "PAY_3": "int64",
+    "PAY_4": "int64",
+    "PAY_5": "int64",
+    "PAY_6": "int64",
+    "BILL_AMT1": "int64",
+    "BILL_AMT2": "int64",
+    "BILL_AMT3": "int64",
+    "BILL_AMT4": "int64",
+    "BILL_AMT5": "int64",
+    "BILL_AMT6": "int64",
+    "PAY_AMT1": "int64",
+    "PAY_AMT2": "int64",
+    "PAY_AMT3": "int64",
+    "PAY_AMT4": "int64",
+    "PAY_AMT5": "int64",
+    "PAY_AMT6": "int64",
+    "y": "int64"
+  },
+  "observed_ranges": {
+    "ID": {
+      "min": 1,
+      "max": 30000
+    },
+    "LIMIT_BAL": {
+      "min": 10000,
+      "max": 1000000
+    },
+    "SEX": {
+      "min": 1,
+      "max": 2
+    },
+    "EDUCATION": {
+      "min": 0,
+      "max": 6
+    },
+    "MARRIAGE": {
+      "min": 0,
+      "max": 3
+    },
+    "AGE": {
+      "min": 21,
+      "max": 79
+    },
+    "PAY_0": {
+      "min": -2,
+      "max": 8
+    },
+    "PAY_2": {
+      "min": -2,
+      "max": 8
+    },
+    "PAY_3": {
+      "min": -2,
+      "max": 8
+    },
+    "PAY_4": {
+      "min": -2,
+      "max": 8
+    },
+    "PAY_5": {
+      "min": -2,
+      "max": 8
+    },
+    "PAY_6": {
+      "min": -2,
+      "max": 8
+    },
+    "BILL_AMT1": {
+      "min": -165580,
+      "max": 964511
+    },
+    "BILL_AMT2": {
+      "min": -69777,
+      "max": 983931
+    },
+    "BILL_AMT3": {
+      "min": -157264,
+      "max": 1664089
+    },
+    "BILL_AMT4": {
+      "min": -170000,
+      "max": 891586
+    },
+    "BILL_AMT5": {
+      "min": -81334,
+      "max": 927171
+    },
+    "BILL_AMT6": {
+      "min": -339603,
+      "max": 961664
+    },
+    "PAY_AMT1": {
+      "min": 0,
+      "max": 873552
+    },
+    "PAY_AMT2": {
+      "min": 0,
+      "max": 1684259
+    },
+    "PAY_AMT3": {
+      "min": 0,
+      "max": 896040
+    },
+    "PAY_AMT4": {
+      "min": 0,
+      "max": 621000
+    },
+    "PAY_AMT5": {
+      "min": 0,
+      "max": 426529
+    },
+    "PAY_AMT6": {
+      "min": 0,
+      "max": 528666
+    },
+    "y": {
+      "min": 0,
+      "max": 1
+    }
+  },
+  "target_counts": {
+    "0": 23364,
+    "1": 6636
+  },
+  "default_rate": 0.2212,
+  "duplicate_id_count": 0,
+  "duplicate_complete_row_count": 0,
+  "rows_sharing_all_financial_features": 951,
+  "rows_sharing_all_non_id_fields": 70,
+  "negative_bill_counts": {
+    "BILL_AMT1": 590,
+    "BILL_AMT2": 669,
+    "BILL_AMT3": 655,
+    "BILL_AMT4": 675,
+    "BILL_AMT5": 655,
+    "BILL_AMT6": 688
+  },
+  "status_code_counts": {
+    "PAY_0": {
+      "-2": 2759,
+      "-1": 5686,
+      "0": 14737,
+      "1": 3688,
+      "2": 2667,
+      "3": 322,
+      "4": 76,
+      "5": 26,
+      "6": 11,
+      "7": 9,
+      "8": 19
+    },
+    "PAY_2": {
+      "-2": 3782,
+      "-1": 6050,
+      "0": 15730,
+      "1": 28,
+      "2": 3927,
+      "3": 326,
+      "4": 99,
+      "5": 25,
+      "6": 12,
+      "7": 20,
+      "8": 1
+    },
+    "PAY_3": {
+      "-2": 4085,
+      "-1": 5938,
+      "0": 15764,
+      "1": 4,
+      "2": 3819,
+      "3": 240,
+      "4": 76,
+      "5": 21,
+      "6": 23,
+      "7": 27,
+      "8": 3
+    },
+    "PAY_4": {
+      "-2": 4348,
+      "-1": 5687,
+      "0": 16455,
+      "1": 2,
+      "2": 3159,
+      "3": 180,
+      "4": 69,
+      "5": 35,
+      "6": 5,
+      "7": 58,
+      "8": 2
+    },
+    "PAY_5": {
+      "-2": 4546,
+      "-1": 5539,
+      "0": 16947,
+      "2": 2626,
+      "3": 178,
+      "4": 84,
+      "5": 17,
+      "6": 4,
+      "7": 58,
+      "8": 1
+    },
+    "PAY_6": {
+      "-2": 4895,
+      "-1": 5740,
+      "0": 16286,
+      "2": 2766,
+      "3": 184,
+      "4": 49,
+      "5": 13,
+      "6": 19,
+      "7": 46,
+      "8": 2
+    }
+  },
+  "demographic_code_counts": {
+    "SEX": {
+      "1": 11888,
+      "2": 18112
+    },
+    "EDUCATION": {
+      "0": 14,
+      "1": 10585,
+      "2": 14030,
+      "3": 4917,
+      "4": 123,
+      "5": 280,
+      "6": 51
+    },
+    "MARRIAGE": {
+      "0": 54,
+      "1": 13659,
+      "2": 15964,
+      "3": 323
+    }
+  },
+  "unexplained_demographic_counts": {
+    "SEX": 0,
+    "EDUCATION": 345,
+    "MARRIAGE": 54
+  },
+  "handling": {
+    "rows_removed": 0,
+    "negative_bills": "preserved verbatim; nonnegative clipping is confined to derived ratio numerators",
+    "status_minus2_and_zero": "preserved; official source description does not define these codes",
+    "undocumented_demographic_codes": "preserved numerically; unknown labels only in descriptive/audit presentation",
+    "identical_profiles": "retained as distinct IDs; profile overlap may make evaluation optimistic",
+    "outliers": "extremes reported, no winsorization or deletion",
+    "statistical_fitting": "none; downstream imputers/scalers must fit Train only"
+  },
+  "source": {
+    "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "download_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "source_file": "default of credit card clients.xls",
+    "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "normalized_file": "data/raw/default_credit.csv",
+    "normalized_sha256": "8efa18431cba2a2fc6c16d052da6e8891511a6746f6b8243fd9a8c9994ed7d41",
+    "license": "CC BY 4.0",
+    "doi": "10.24432/C55S3H"
+  },
+  "split_rows": {
+    "train": 18000,
+    "prob_cal": 3000,
+    "conf_cal": 3000,
+    "validation": 3000,
+    "test": 3000
+  },
+  "financial_profile_overlap_between_splits": {
+    "train__prob_cal": 52,
+    "train__conf_cal": 54,
+    "train__validation": 47,
+    "train__test": 51,
+    "prob_cal__conf_cal": 31,
+    "prob_cal__validation": 25,
+    "prob_cal__test": 33,
+    "conf_cal__validation": 26,
+    "conf_cal__test": 32,
+    "validation__test": 31
+  }
+}

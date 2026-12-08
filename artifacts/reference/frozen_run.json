@@ -1,0 +1,44 @@
+{
+  "config": {
+    "purpose": "Member 1 reproducible real-data reference fairness audit; replace with team predictions when available",
+    "seed": 42,
+    "hgb": {
+      "max_iter": 150,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.1,
+      "early_stopping": false
+    },
+    "lr": {
+      "max_iter": 1000
+    },
+    "probability_calibration": "sigmoid on Prob-Cal only, fitted base estimator frozen",
+    "alpha": 0.1,
+    "cost_fn": 5.0,
+    "cost_fp": 1.0,
+    "cost_review": 0.2,
+    "classification_threshold": 0.5,
+    "age_bins": [
+      30,
+      40,
+      50,
+      60
+    ],
+    "min_group_size": 100,
+    "min_class_size": 30,
+    "selection": "Parameters prescribed before test evaluation; no test-based tuning. Ablation is on Validation only."
+  },
+  "config_sha256": "900f8ae1960c4e06cabb6711538dcb9d882686b24846899a1b3b8d89fe15e692",
+  "frozen_at_utc": "2026-12-08T11:18:15.035801+00:00",
+  "split_manifest_sha256": "6662bcb002a12317ac80513939156a1d2507b345945b5dc1183133d87d79d610",
+  "source_code_sha256": "0a303f1ced75954a24393d812042db1618be05af44c1a5f63c9149f432d26274",
+  "features_code_sha256": "ab147b4478c3fb86d09b032b076fcc27f5d423882a7955e2b1227192cf5253fe",
+  "n_conf_cal": 3000,
+  "conformal_q": 0.7324703491655357,
+  "sklearn": "1.9.1",
+  "python": "3.11.5",
+  "model_sha256": {
+    "lr_model.joblib": "eab3504257cde72b03ceeaa679ad8f5235a1fcb5cd46c466b6b876f8d8980412",
+    "main_model.joblib": "b60d028baa49dbdf23c4658854245a8d3e0856c8ec576562e0ca57f984970cce"
+  },
+  "stage": "Models, alpha, thresholds, age bins frozen before Test load"
+}

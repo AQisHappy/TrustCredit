@@ -1,0 +1,5 @@
+strategy,source,n,total_simulated_cost,average_cost,review_rate
+S0,reference_audit,3000,2320.0,0.7733333333333333,0.0
+S1,reference_audit,3000,1617.0,0.539,0.0
+S2,reference_audit,3000,597.4,0.19913333333333333,0.9756666666666667
+S3,reference_audit,3000,1047.0,0.349,0.43166666666666664

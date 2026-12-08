@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Preserve exact data/provenance bytes used by SHA-256 checks on every platform.
+*.csv -text
+*.json -text
+*.png binary
+*.xls binary
+*.zip binary
+*.joblib binary

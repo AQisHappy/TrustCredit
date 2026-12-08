@@ -1,0 +1,42 @@
+{
+  "verified_at_utc": "2026-12-08T11:22:33.171643+00:00",
+  "scope": "Member 1, plan sections 4/5.1/6",
+  "all_passed": true,
+  "checks": {
+    "canonical_data": {
+      "rows": 30000,
+      "id_unique": true,
+      "raw_reconciles": true,
+      "split_rows": {
+        "train": 18000,
+        "prob_cal": 3000,
+        "conf_cal": 3000,
+        "validation": 3000,
+        "test": 3000
+      }
+    },
+    "features": {
+      "raw_financial": 19,
+      "model_features": 25,
+      "single_batch_equal": true,
+      "excluded_fields_absent": true
+    },
+    "fairness": {
+      "audit_rows": 76,
+      "prediction_rows": 12000,
+      "recomputes_from_real_predictions": true,
+      "saved_model_reproduces_probabilities": true,
+      "review_separate": true,
+      "frozen_configuration_matches": true
+    },
+    "deliverables": {
+      "required_files_present": true,
+      "figure_count": 8,
+      "figure_files_valid": true
+    },
+    "tests": {
+      "passed": true,
+      "summary": "62 passed, 10 subtests passed in 2.31s"
+    }
+  }
+}

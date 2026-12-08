@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "random_seed": 42,
+  "method": "stratified train_test_split in order Test=0.1, Validation=1/9, Conf-Cal=1/8, Prob-Cal=1/7; sort ID",
+  "normalized_raw_sha256": "8efa18431cba2a2fc6c16d052da6e8891511a6746f6b8243fd9a8c9994ed7d41",
+  "python_version": "3.11.5",
+  "pandas_version": "3.1.2",
+  "sklearn_version": "1.9.1",
+  "frozen": true,
+  "test_access_rule": "No training, preprocessing fit, tuning or strategy selection on Test",
+  "splits": {
+    "train": {
+      "file": "data/processed/train.csv",
+      "fraction": 0.6,
+      "rows": 18000,
+      "default_count": 3981,
+      "default_rate": 0.22116666666666668,
+      "sha256": "4730310138f1af798fbf74ea765d84b9d9c3ee01fe53e57f5891828db358f394",
+      "id_sha256": "149bfd6833903d83f9e2c8efa72271820ef4ca571acaa5f74195666937fa89fe"
+    },
+    "prob_cal": {
+      "file": "data/processed/prob_cal.csv",
+      "fraction": 0.1,
+      "rows": 3000,
+      "default_count": 663,
+      "default_rate": 0.221,
+      "sha256": "c7243ec89c8ffc4f133d90f1c89e2ba80f0aa3067614909aa8467fc4e4ffaf44",
+      "id_sha256": "33bcc583fb879f7a18838a5f6decdfb22732935d4f5e593db2130e8faa4586cf"
+    },
+    "conf_cal": {
+      "file": "data/processed/conf_cal.csv",
+      "fraction": 0.1,
+      "rows": 3000,
+      "default_count": 664,
+      "default_rate": 0.22133333333333333,
+      "sha256": "b7efbd7da4f9e690c1e07aeeb35d31811e0e37f20f78548d09601dd15b2330e7",
+      "id_sha256": "5c45ecc568d9dcaf33981d806ad04a594ff161d3c0bb03639434027da553d70b"
+    },
+    "validation": {
+      "file": "data/processed/validation.csv",
+      "fraction": 0.1,
+      "rows": 3000,
+      "default_count": 664,
+      "default_rate": 0.22133333333333333,
+      "sha256": "05474f3c5b0f6946ed17050fdefa0c7d07b24be335aece061a5044f7ae85511c",
+      "id_sha256": "c24a349b1ebfdca8674ed522390254d9f63f0cb5d381cfd420a9487bf449bf53"
+    },
+    "test": {
+      "file": "data/processed/test.csv",
+      "fraction": 0.1,
+      "rows": 3000,
+      "default_count": 664,
+      "default_rate": 0.22133333333333333,
+      "sha256": "0d2c1e0ec6b019fd69937ec5e7fecb82dced5b5817342b7513da379b9470493a",
+      "id_sha256": "1c8d696a576854c68b66321a4329f3383c18a97ab86e1943f5c24b606e76d0a1"
+    }
+  },
+  "financial_profile_overlap_between_splits": {
+    "train__prob_cal": 52,
+    "train__conf_cal": 54,
+    "train__validation": 47,
+    "train__test": 51,
+    "prob_cal__conf_cal": 31,
+    "prob_cal__validation": 25,
+    "prob_cal__test": 33,
+    "conf_cal__validation": 26,
+    "conf_cal__test": 32,
+    "validation__test": 31
+  },
+  "overlap_note": "Different IDs with identical financial profiles are retained, so independence is at customer-ID level only"
+}
