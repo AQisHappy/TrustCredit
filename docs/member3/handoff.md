@@ -1,63 +1,48 @@
-# 成员3后续交接与真实实验
+# 成员3正式模型联调与系统交接
 
-## 成员1已交付与成员2待交付的内容
+## 已接入的上游
 
-| 来源 | 需要提供 | 用途 |
-|---|---|---|
-| 成员1 已交付 | 五份固定划分及样本ID、标签字段名、schema | 已接入；ID字段为ID，标签字段为y |
-| 成员2 | 冻结的概率校准后核心模型、模型版本、predict_risk接口 | 生成各子集相同口径的违约概率 |
-| 成员2 | 对应模型只在Train训练、在Prob-Cal概率校准的说明 | 确认Conf-Cal独立 |
-| 全组 | 第二天的模型与主要参数冻结记录 | 在接触Test前锁定分析设定 |
+成员1固定数据与特征规范沿用主仓库版本。成员2的feature/model已合入feature/decision，使用artifacts/main_model.joblib的已校准HGB及artifacts/lr_model.joblib的已校准LR。模型、特征、训练代码和requirements.lock.txt保持原冻结字节。
 
-最简交接是成员2直接提供符合接口约定的 `conf_cal_predictions.csv`、`validation_predictions.csv` 和冻结后才生成的 `test_predictions.csv`。成员3无须先拿到全部特征即可工作。
+## 运行环境
 
-## 生成概率的可选适配器
+正式接口要求Python 3.11和requirements.lock.txt的全部版本。本机环境为.venv311，调用 `.\.venv311\Scripts\python.exe`；原3.14环境不用于正式模型。模型加载会检查9个文件哈希及完整锁定包版本。
 
-将成员2的模型模块及其依赖合入统一项目后，可运行以下命令。成员1已确认ID列为ID、标签列为y；文件名应按实际交付核对；不得据此重新划分数据。`main_v1` 应替换为真实冻结模型的哈希或可追踪版本。
+## 冻结与复现
 
 ```powershell
-python -m scripts.export_predictions --input data/processed/conf_cal.csv --output data/predictions/conf_cal_predictions.csv --id-column ID --label-column y --model-id main_v1 --split conf_cal
-python -m scripts.export_predictions --input data/processed/validation.csv --output data/predictions/validation_predictions.csv --id-column ID --label-column y --model-id main_v1 --split validation
+.\.venv311\Scripts\python.exe -m scripts.member3_pipeline --stage verify
 ```
 
-适配器读取成员2的 `src.model.predict_risk(X_raw, model_name="main")`；不训练模型，不做特征工程，不拟合预处理。它删除显式指定的ID和标签以及默认人口属性列，再由统一模型接口处理原始金融特征。如果实际字段规范不同，应核对schema后适配。
+该命令校验成员2模型、成员3策略、校准器、输入与配置。首次复现正式实验时，应在新的干净克隆中归档已有成员3运行记录和结果，记录复现原因，再按freeze、final顺序运行。不要覆盖既有冻结记录后挑选有利结果。
 
-## 非测试阶段检查
+freeze阶段只读取Conf-Cal和Validation，保存artifacts/conformal_config.json及artifacts/member3_freeze.json。final阶段核对哈希后读取Test，不重新拟合校准器。运行事件位于results/member3/run_events.jsonl，最终输入与输出哈希位于completion.json。
 
-```powershell
-python -m scripts.run_experiments --conf-cal data/predictions/conf_cal_predictions.csv --evaluation data/predictions/validation_predictions.csv --split validation
-```
-
-输出只进入 `results/validation/`。检查四种预测集合、各策略人数之和、损失计算、覆盖率与审核率；将模型版本和主参数写入全组冻结记录。主实验alpha固定0.1，其余alpha只用于敏感性分析。
-
-## 冻结后的最终实验
-
-确认全组已冻结模型、主要策略与实验设定后，由统一测试阶段生成Test概率：
-
-```powershell
-python -m scripts.export_predictions --input data/processed/test.csv --output data/predictions/test_predictions.csv --id-column ID --label-column y --model-id main_v1 --split test
-python -m scripts.run_experiments --conf-cal data/predictions/conf_cal_predictions.csv --evaluation data/predictions/test_predictions.csv --split test --confirm-model-frozen
-```
-
-`--confirm-model-frozen` 是对实际冻结过程的声明，不是程序自动完成了模型审计。程序会记录输入文件与实验配置SHA256；结果覆盖前应自行归档已有正式实验目录，避免丢失已确认的实验记录。不要根据Test结果修改主参数后反复运行挑选结论。
-
-最终生成：`artifacts/conformal_config.json`、`results/decision_comparison.csv`、`results/sensitivity_analysis.csv`、`results/customer_decisions.csv`、`results/run_manifest.json` 和 `results/figures/` 的三张图。
-
-## 成员4和成员5的调用
-
-应用启动时加载一次真实配置：
+## 成员4调用
 
 ```python
-from src.uncertainty import configure_conformal
+from src.model import predict_risk
+from src.uncertainty import predict_set
 from src.decision import decide
-configure_conformal(path="artifacts/conformal_config.json")
-out = decide(main_model_probabilities, strategy="S3")
+
+p_main = predict_risk(raw_candidates, model_name="main")
+p_lr = predict_risk(raw_candidates, model_name="lr")
+sets = predict_set(p_main)
+out = decide(p_main, strategy="S3")
 ```
 
-成员4对候选情景重新调用统一模型获得概率后，再调用成员3接口。修改情景不触发重新共形校准；共形的边际覆盖保证来自原始交换性设定，不直接保证经过搜索挑选的反事实候选也有同样覆盖率。
+候选情景通过统一模型接口重新计算衍生特征。核心模型的共形校准器只用于核心模型概率，不能用于LR概率；不为每个候选重新校准。LR仅按成员4定义的风险阈值检查跨模型一致性。共形边际保证不直接推广到搜索挑选后的反事实候选。
 
-成员5可展示 `probability`、`prediction_set` 和 `decision`；审核客户保留独立类别。公平性审计使用逐客户决策按ID合并，不能按两个文件当前行号直接拼接。
+## 成员5调用
 
-## 报告和答辩待补
+`decide`按输入顺序返回probability、prediction_set及decision。标签为LOW_RISK、REVIEW、HIGH_RISK，概率内部为0至1。缺少正式共形配置时报错，不自动使用模拟配置。应用启动后保持同一冻结模型与校准器。
 
-以真实结果补全E4、E5、E6的表格、结论及解释，重点比较审核率与自动决策准确率的共同变化。若S3成本高于S2，应如实报告并分析策略约束与审核成本。最终PPT应替换为真实图表，不能使用模拟图表作为课程实验结果。
+机构总览可读取results/decision_comparison.csv；敏感性图读取results/figures中的financial_loss.png、coverage_review.png、review_error.png。模型预测、个人解释和反事实接口仍分别由成员2、4负责。
+
+## 成员1公平性衔接
+
+results/team_predictions_test.csv是每客户每策略一行的完整Test长表，使用原始ID；results/fairness_team_final.csv及fairness_team_final_gaps.csv是正式策略审计。保留原results/fairness.csv中的参考模型审计，避免混淆来源。REVIEW独立统计，不视为拒绝。按ID合并，不按文件行号拼接。
+
+## 报告与答辩
+
+方法章节见report/member3_methods.md，真实结果章节见report/member3_results.md，六页答辩内容见report/member3_slides.md。全组前端、反事实搜索和整体部署由对应成员继续集成；成员3交付不代表全组系统已经完成。

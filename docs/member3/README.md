@@ -2,19 +2,18 @@
 
 本模块已接入成员1的数据仓库，负责Split Conformal、四种决策策略、金融成本评价及E4至E6实验。核心算法只接收正类概率，不自行训练模型或划分数据。
 
-## 运行
+## 环境与验证
 
-从仓库根目录执行：
+成员2的正式接口要求Python 3.11及完整锁定依赖。原有3.14环境保留，正式联调使用独立的 `.venv311`。在已安装Python 3.11的电脑上执行：
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m scripts.run_experiments --demo
-.\.venv\Scripts\python.exe -m scripts.member3_reference_validation
+py -3.11 -m venv .venv311
+.\.venv311\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv311\Scripts\python.exe -m pip check
+.\.venv311\Scripts\python.exe -m pytest -q
 ```
 
-模拟结果进入 `results/demo/`，不纳入版本控制。最后一个命令使用成员1提供的已冻结参考模型，在Conf-Cal校准、Validation评价，结果进入 `results/member3_reference_validation/`。参考结果用于跨成员联调，不是成员2正式模型的最终Test实验，也不会填充正式共形配置。无需重新训练参考模型。
+不修改成员2冻结的源文件、模型、特征代码或锁定依赖以绕过校验。`verified_record` 会检查环境及9个文件哈希。
 
 ## 接口
 
@@ -37,19 +36,25 @@ predictions = policy_table(ids, p_eval, calibrator=cal, source="team_final", mod
 
 S2精确平局按正常管理、高风险管理、审核排序，与成员1参考实现一致。阈值和共形集合采用任务书规定的等号边界。默认成本5/1/0.2；审核误判敏感性采用对称标签翻转的期望损失，S2按各情景更新期望审核成本。
 
-## 正式模型接入
+## 正式实验流程
 
-成员2提供冻结的概率校准后核心模型及预测接口后，用 `scripts.export_predictions` 生成Conf-Cal和Validation概率CSV。字段为 `sample_id,y_true,probability,model_id,split`。同一模型版本贯穿所有子集，禁止重新划分数据。
+已接入成员2的 `feature/model` 分支。正式流程直接调用 `src.model.predict_risk`；无需重训模型或重新划分数据。
 
-下面的 `python` 指当前虚拟环境中的Python；也可统一替换为 `.\.venv\Scripts\python.exe`。
+先提交实现、配置和测试，确保Git工作区干净，再依次运行：
 
 ```powershell
-python -m scripts.export_predictions --input data/processed/conf_cal.csv --output data/predictions/conf_cal_predictions.csv --id-column ID --label-column y --model-id MODEL_HASH --split conf_cal
-python -m scripts.export_predictions --input data/processed/validation.csv --output data/predictions/validation_predictions.csv --id-column ID --label-column y --model-id MODEL_HASH --split validation
-python -m scripts.run_experiments --conf-cal data/predictions/conf_cal_predictions.csv --evaluation data/predictions/validation_predictions.csv --split validation
+.\.venv311\Scripts\python.exe -m scripts.member3_pipeline --stage freeze
+.\.venv311\Scripts\python.exe -m scripts.member3_pipeline --stage verify
+.\.venv311\Scripts\python.exe -m scripts.member3_pipeline --stage final
 ```
 
-冻结后再由全组统一生成Test概率并执行 `--split test --confirm-model-frozen`。此时才生成 `artifacts/conformal_config.json` 与正式results文件。配置缺失时报错，绝不自动使用模拟或成员1参考配置。
+freeze阶段只读取Conf-Cal和Validation，生成正式共形配置、Validation结果及 `artifacts/member3_freeze.json`；保存模型、代码、配置和输入哈希后才允许进入final。final阶段加载已冻结的共形校准器，验证哈希后读取Test，不重新校准、不选择主参数。
+
+最终输出包括 `results/decision_comparison.csv`、`results/sensitivity_analysis.csv`、`results/team_predictions_test.csv`、`results/fairness_team_final.csv` 和 `results/member3/completion.json`。完整运行事件保存在 `results/member3/run_events.jsonl`。已完成的正式结果会阻止重复覆盖；需要重跑时应先归档并说明原因，不能挑选有利结果。
+
+主要参数固定alpha=0.1、成本5/1/0.2，敏感性网格预先指定。用户在2026年12月9日授权完成成员3工作；冻结记录不声称其他组员已完成全组联调或签字。
+
+模拟入口 `python -m scripts.run_experiments --demo` 与成员1参考Validation入口仍可用于演示，其结果与正式输出分开。外部概率CSV适配器 `scripts.export_predictions` 保留供其他工具使用。
 
 ## 文件与状态
 

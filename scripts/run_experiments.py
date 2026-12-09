@@ -89,9 +89,13 @@ def plot_outputs(comparison, sensitivity, output, demo, source=None):
     plt.close(fig)
 
 
-def run(conf, evaluation, output, config, *, demo, metadata):
+def run(conf, evaluation, output, config, *, demo, metadata, calibrator=None,
+        persist_production_calibrator=True):
     output.mkdir(parents=True, exist_ok=True)
-    calibrator = SplitConformal(config["alpha"]).fit(conf.probability, conf.y_true, metadata=metadata)
+    if calibrator is None:
+        calibrator = SplitConformal(config["alpha"]).fit(conf.probability, conf.y_true, metadata=metadata)
+    elif calibrator.alpha != config["alpha"]:
+        raise ValueError("Frozen calibrator alpha differs from experiment configuration")
     base = Costs(**{k: config[k] for k in ("c_fn", "c_fp", "c_review", "review_error")})
     source = "synthetic_demo" if demo else metadata.get("source", metadata["evaluation_split"])
 
@@ -128,11 +132,11 @@ def run(conf, evaluation, output, config, *, demo, metadata):
         decisions.append(out)
     pd.concat(decisions, ignore_index=True).to_csv(output / "customer_decisions.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     calibrator.save(output / "conformal_config.json")
-    if not demo and metadata["evaluation_split"] == "test":
+    if persist_production_calibrator and not demo and metadata["evaluation_split"] == "test":
         calibrator.save(ROOT / "artifacts/conformal_config.json")
     plot_outputs(comparison, sensitivity, output, demo, source)
     manifest = {
-        **metadata, "source": source, "config": config, "calibration_n": len(conf),
+        **metadata, "source": source, "config": config, "calibration_n": len(calibrator.scores_),
         "evaluation_n": len(evaluation), "python": platform.python_version(),
         "numpy": np.__version__, "pandas": pd.__version__, "matplotlib": matplotlib.__version__,
         "config_sha256": digest(CONFIG_PATH),
