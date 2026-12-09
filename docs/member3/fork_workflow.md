@@ -35,4 +35,4 @@ git commit -m "Update member 3 decision module"
 git push origin feature/decision
 ```
 
-成员2交付后，先确认其正式概率接口与冻结模型，再运行Validation联调。正式Test应按全组冻结安排统一执行；成员1提供的参考结果与本模块的参考Validation结果不能标为正式团队结果。
+成员2正式模型已接入，成员3的正式Test结果已生成；成员1参考结果和本模块参考Validation结果继续保持独立来源。
