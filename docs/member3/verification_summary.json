@@ -2,7 +2,7 @@
   "date": "2026-12-09",
   "python": "3.11.15",
   "model_commit": "f9037b2",
-  "pytest_passed": 108,
+  "pytest_passed": 111,
   "subtests_passed": 29,
   "locked_environment": "passed",
   "model_hashes_verified": 9,
@@ -18,5 +18,7 @@
   "calibration_refitted_on_test": false,
   "policy_frozen_before_test": true,
   "output_hashes_checked": 23,
-  "status": "passed"
+  "status": "passed",
+  "pre_test_pytest_passed": 108,
+  "checkout_byte_normalization_verified": true
 }
