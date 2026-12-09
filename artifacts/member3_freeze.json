@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "frozen_at_utc": "2026-12-09T07:03:26.417080+00:00",
+  "git": {
+    "commit": "19040ad01f0b2177c90cf461362d7be2acd6e6e8",
+    "clean": true,
+    "status": []
+  },
+  "authorization": {
+    "source": "user_chat",
+    "date": "2026-12-09",
+    "scope": "Complete member 3 integration, calibration and prespecified final experiments",
+    "team_wide_signoff_claimed": false
+  },
+  "model_id": "member2_main_b82757a41ec1459c44b27eb3c122df7577861eecb5fdec8fbd4f521fea34dc8e",
+  "model_freeze_sha256": "2e1b16797557524d47aa39fb4ea0500e27ac468f7ab0708b600984043237b8c7",
+  "model_sha256": {
+    "src/model.py": "4ef785a1a5f63a656789b04aebfb08a3a9089a4283ebaaaa677dea075cdd977c",
+    "src/train.py": "a5f240a3ae86ae763fe2cce77f87025d94835095a37fbca2b055e4debfc6bb06",
+    "src/explain.py": "7bdb91b5f631638ad32efc1011eb7c1b6e3faa44305d44820e36af61ab56ce4e",
+    "src/features.py": "ab147b4478c3fb86d09b032b076fcc27f5d423882a7955e2b1227192cf5253fe",
+    "data/processed/split_manifest.json": "6662bcb002a12317ac80513939156a1d2507b345945b5dc1183133d87d79d610",
+    "requirements.lock.txt": "a4245fbaba1935a7a4580f00333445b8f17f9d20d321517c16b3b8b28e09a1e1",
+    "artifacts/main_model.joblib": "b82757a41ec1459c44b27eb3c122df7577861eecb5fdec8fbd4f521fea34dc8e",
+    "artifacts/lr_model.joblib": "780cad58138f4ef37e50440ef588cbf924aa8d66534a1169ff88a92fa1990ada",
+    "artifacts/rf_model.joblib": "fae780223e4d0c0c35ce9b4ca22170fb9edc269b21aa40a4225c437f9398b93b"
+  },
+  "config": {
+    "alpha": 0.1,
+    "c_fn": 5.0,
+    "c_fp": 1.0,
+    "c_review": 0.2,
+    "review_error": 0.0,
+    "sensitivity_fn_fp_ratios": [
+      2,
+      5,
+      10
+    ],
+    "sensitivity_review_costs": [
+      0.1,
+      0.2,
+      0.5
+    ],
+    "sensitivity_alphas": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "sensitivity_review_errors": [
+      0.0,
+      0.05,
+      0.1
+    ],
+    "seed": 42
+  },
+  "sha256": {
+    "src/uncertainty.py": "e3d53aaff8a1596160ab9ec2e822a9c8c5fa5b2136e5a6c1de3d33dc68ae5638",
+    "src/decision.py": "074674d13e8ef78f77f432053d7dec32aeb3bfac4005dbc1b8b2880c0171e1eb",
+    "scripts/run_experiments.py": "e091fe39383fde960cab419cdb8c2cbbc704f7df68e01fc568481eb09f5d63fe",
+    "scripts/member3_pipeline.py": "eb45d639cfa8eae5232987e94d54983cca36900224aad591650a7a67f6705d3b",
+    "config/member3_experiment.json": "6bb74e27e51a7a56e4189ffef88d2157c0ba57f6a57f86b63f25bb53dc6dca5a",
+    "src/data.py": "f4998819dc3f5cf0aa0607b3e09db8638c796ee31cfa8263c3cb03e3fa70ef09",
+    "src/fairness.py": "5bc931d8eecefaeb016015af9ecf97e8a8d88b520c07f8f70fe8eeb0e4b0ef24",
+    "artifacts/conformal_config.json": "ed690c2fd1e6bec5182974d5dc81ee1c56c9e68abdc2a0b1d77bcb8088a3d023",
+    "artifacts/member2_freeze.json": "2e1b16797557524d47aa39fb4ea0500e27ac468f7ab0708b600984043237b8c7"
+  },
+  "data_sha256": {
+    "data/processed/conf_cal.csv": "b7efbd7da4f9e690c1e07aeeb35d31811e0e37f20f78548d09601dd15b2330e7",
+    "data/processed/validation.csv": "05474f3c5b0f6946ed17050fdefa0c7d07b24be335aece061a5044f7ae85511c"
+  },
+  "n_conf_cal": 3000,
+  "n_validation": 3000,
+  "q": 0.7324703491655357,
+  "sensitivity_q": {
+    "0.05": 0.8399370440615523,
+    "0.1": 0.7324703491655357,
+    "0.2": 0.44727645525275417
+  },
+  "stage": "Policy and calibration frozen before this workflow opens Test",
+  "validation_metrics_sha256": "1a964b5ae91ab1ede91767ce2d5f67cc0380566bea73f685403f03b3ce5ac57a"
+}

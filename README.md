@@ -1,32 +1,35 @@
-# TrustCredit · 成员一交付
+# TrustCredit · 数据治理与可信决策
+
+成员3的不确定性与金融决策模块见 [成员3使用说明](docs/member3/README.md)。
+已对接成员1的固定数据、公平性接口及成员2的冻结模型。成员3正式实验采用先冻结校准与策略、再评价Test的流程，入口为scripts.member3_pipeline。
 
 按课程任务书第4、5.1及6部分完成的数据治理、金融特征工程、EDA和群体公平性审计。
 数据、代码、真实分析结果及报告均可离线读取；首次下载或安装依赖需要网络。普通CPU即可运行，无API密钥和GPU依赖。
 
 ## 快速使用
 
-推荐Python 3.11。从仓库根目录运行（Windows PowerShell）：
+正式模型严格要求Python 3.11及完整锁定依赖。从仓库根目录运行（Windows PowerShell）：
 
 ```powershell
-python -m venv .venv
-./.venv/Scripts/python.exe -m pip install -r requirements.txt
-./.venv/Scripts/python.exe -m src.data --verify
-./.venv/Scripts/python.exe -m pytest -q
+py -3.11 -m venv .venv311
+./.venv311/Scripts/python.exe -m pip install -r requirements.lock.txt
+./.venv311/Scripts/python.exe -m src.data --verify
+./.venv311/Scripts/python.exe -m pytest -q
 ```
 
-Linux/macOS把 `./.venv/Scripts/python.exe` 换成 `./.venv/bin/python`。
+Linux/macOS使用python3.11创建环境，并把 `./.venv311/Scripts/python.exe` 换成 `./.venv311/bin/python`。
 需完全锁定依赖时使用 `requirements.lock.txt`，它记录了实际运行环境的全部包版本。
 现有仓库已附所有原始与处理后数据，直接 `--verify` 即可，不需再次划分或训练。
 
 完整复现成员一交付：
 
 ```powershell
-./.venv/Scripts/python.exe -m src.data --prepare
-./.venv/Scripts/python.exe -m scripts.eda
-./.venv/Scripts/python.exe -m scripts.reference_audit
-./.venv/Scripts/python.exe -m scripts.fairness_figures
-./.venv/Scripts/python.exe -m scripts.build_report
-./.venv/Scripts/python.exe -m scripts.verify_delivery
+./.venv311/Scripts/python.exe -m src.data --prepare
+./.venv311/Scripts/python.exe -m scripts.eda
+./.venv311/Scripts/python.exe -m scripts.reference_audit
+./.venv311/Scripts/python.exe -m scripts.fairness_figures
+./.venv311/Scripts/python.exe -m scripts.build_report
+./.venv311/Scripts/python.exe -m scripts.verify_delivery
 ```
 
 `--prepare` 优先读取已有官方Excel；缺少源文件时从UCI下载。
@@ -138,7 +141,7 @@ audit.to_csv("results/fairness_team_final.csv", index=False)
 也可运行：
 
 ```powershell
-./.venv/Scripts/python.exe -m src.fairness --data data/processed/test.csv --predictions results/team_predictions_test.csv --output results/fairness_team_final.csv
+./.venv311/Scripts/python.exe -m src.fairness --data data/processed/test.csv --predictions results/team_predictions_test.csv --output results/fairness_team_final.csv
 ```
 
 主要列：n、实际违约率、0.5阈值预测违约率、classifier_fpr/fnr、策略fpr/fnr、三类决策率、按真实类别的审核率、自动决策覆盖率及automatic_fpr/fnr。
