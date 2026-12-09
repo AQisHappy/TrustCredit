@@ -11,6 +11,7 @@
 ## 冻结与复现
 
 ```powershell
+.\.venv311\Scripts\python.exe -m scripts.member3_checkout
 .\.venv311\Scripts\python.exe -m scripts.member3_pipeline --stage verify
 ```
 

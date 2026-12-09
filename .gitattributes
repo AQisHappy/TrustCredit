@@ -6,3 +6,5 @@
 *.xls binary
 *.zip binary
 *.joblib binary
+# Preserve the exact pre-Test frozen source bytes across fresh checkouts.
+src/decision.py text eol=crlf

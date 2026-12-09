@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-09",
+  "reason": "Git LF checkout differed from original frozen CRLF bytes",
+  "source_git_blob_unchanged": true,
+  "source_git_blob": "b8654bc37f20bdd8711cad92a4fd4539b53240b0",
+  "frozen_runtime_sha256": "074674d13e8ef78f77f432053d7dec32aeb3bfac4005dbc1b8b2880c0171e1eb",
+  "cold_checkout_matches_frozen_sha256": true,
+  "original_freeze_record_unchanged": true,
+  "original_output_hashes_verified": 23,
+  "formal_test_rerun": false,
+  "pytest_passed": 111,
+  "subtests_passed": 29
+}

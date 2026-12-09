@@ -10,6 +10,7 @@
 py -3.11 -m venv .venv311
 .\.venv311\Scripts\python.exe -m pip install -r requirements.lock.txt
 .\.venv311\Scripts\python.exe -m pip check
+.\.venv311\Scripts\python.exe -m scripts.member3_checkout
 .\.venv311\Scripts\python.exe -m pytest -q
 ```
 
@@ -73,4 +74,4 @@ freeze阶段只读取Conf-Cal和Validation，生成正式共形配置、Validati
 
 ## 本次正式结果
 
-108项测试及29项子测试通过。共形覆盖率90.03%，S3总模拟成本1047，较S0的2320降低54.87%；S2成本597.4但审核率97.57%，S3审核率43.17%。完整结果及局限见正式报告。
+111项测试及29项子测试通过。共形覆盖率90.03%，S3总模拟成本1047，较S0的2320降低54.87%；S2成本597.4但审核率97.57%，S3审核率43.17%。完整结果及局限见正式报告。
