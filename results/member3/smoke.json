@@ -1,0 +1,23 @@
+{
+  "source": "synthetic_integration_smoke",
+  "python": "3.11.15",
+  "model_hashes_verified": 9,
+  "model_families": {
+    "main": "HGB",
+    "lr": "LR",
+    "rf": "RF"
+  },
+  "probabilities": {
+    "main": [
+      0.2888577960995849,
+      0.5811602108615578
+    ],
+    "lr": [
+      0.1186893729518531,
+      0.35296880552780024
+    ]
+  },
+  "explanation_rows": 5,
+  "locked_environment_verified": true,
+  "status": "passed"
+}

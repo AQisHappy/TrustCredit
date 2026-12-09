@@ -22,9 +22,13 @@ freeze阶段只读取Conf-Cal和Validation，保存artifacts/conformal_config.js
 
 ```python
 from src.model import predict_risk
-from src.uncertainty import predict_set
+from src.uncertainty import predict_set, configure_conformal
+from scripts.member3_pipeline import checked_freeze
 from src.decision import decide
 
+# 在应用启动时验证并加载一次。
+record, calibrator = checked_freeze()
+configure_conformal(calibrator)
 p_main = predict_risk(raw_candidates, model_name="main")
 p_lr = predict_risk(raw_candidates, model_name="lr")
 sets = predict_set(p_main)

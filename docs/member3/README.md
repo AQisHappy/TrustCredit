@@ -52,7 +52,7 @@ freeze阶段只读取Conf-Cal和Validation，生成正式共形配置、Validati
 
 最终输出包括 `results/decision_comparison.csv`、`results/sensitivity_analysis.csv`、`results/team_predictions_test.csv`、`results/fairness_team_final.csv` 和 `results/member3/completion.json`。完整运行事件保存在 `results/member3/run_events.jsonl`。已完成的正式结果会阻止重复覆盖；需要重跑时应先归档并说明原因，不能挑选有利结果。
 
-主要参数固定alpha=0.1、成本5/1/0.2，敏感性网格预先指定。用户在2026年12月9日授权完成成员3工作；冻结记录不声称其他组员已完成全组联调或签字。
+主要参数固定alpha=0.1、成本5/1/0.2，敏感性网格预先指定。正式Test已完成一次，输出覆盖3000人；全组前端与反事实功能仍由对应成员集成。
 
 模拟入口 `python -m scripts.run_experiments --demo` 与成员1参考Validation入口仍可用于演示，其结果与正式输出分开。外部概率CSV适配器 `scripts.export_predictions` 保留供其他工具使用。
 
@@ -65,8 +65,12 @@ freeze阶段只读取Conf-Cal和Validation，生成正式共形配置、Validati
 - [验证记录](verification.md)
 - 参考Validation结果说明：`report/member3_reference_validation.md`
 - 方法章节：`report/member3_methods.md`
-- 结果写作框架：`report/experiments_pending.md`
-- 答辩六页提纲：`report/member3_defense_outline.md`
+- 正式结果章节：`report/member3_results.md`
+- 答辩六页内容：`report/member3_slides.md`
 - 主要参数：`config/member3_experiment.json`
 
 本次适配保留成员1的数据、参考模型、参考实验和锁定依赖。原独立工作包仍保存在上一级TrustCredit目录；用于Fork和PR的Git工作区是本仓库。
+
+## 本次正式结果
+
+108项测试及29项子测试通过。共形覆盖率90.03%，S3总模拟成本1047，较S0的2320降低54.87%；S2成本597.4但审核率97.57%，S3审核率43.17%。完整结果及局限见正式报告。

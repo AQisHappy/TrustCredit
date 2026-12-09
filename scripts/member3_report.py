@@ -51,7 +51,7 @@ def main():
 
 主实验alpha=0.1，C_FN=5、C_FP=1、C_H=0.2，风险阈值tau=1/6，审核误判率为0。Conf-Cal阈值q={freeze['q']:.12f}。成本单位为归一化成本点；审核正确是基础模拟假设。来源标记为team_final。模型和策略冻结记录分别保存在artifacts/member2_freeze.json、artifacts/member3_freeze.json。
 
-数学方法与推导见[成员3方法章节](member3_methods.md)。本次冻结由用户授权完成成员3实验，不代表所有成员已完成全组前端和反事实集成。
+数学方法与推导见[成员3方法章节](member3_methods.md)。本章评价已冻结的模型与决策模块，全组前端和反事实功能另行集成验收。
 
 ## E4 四种策略对照
 

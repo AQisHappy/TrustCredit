@@ -9,7 +9,7 @@
 | origin | https://github.com/AQisHappy/TrustCredit | 个人Fork，推送成员3分支 |
 | upstream | https://github.com/hoooly-z/TrustCredit | 小组主仓库，接收其他成员已合并的修改 |
 
-Pull Request方向为 `AQisHappy:feature/decision` → `hoooly-z:main`。当前提交使用草稿PR，供组员提前检查接口；正式模型实验可在同一分支继续补充，推送后PR会更新。主仓库维护者负责审阅和合并。
+Pull Request方向为 `AQisHappy:feature/decision` → `hoooly-z:main`。本分支已整合成员2模型与成员3正式实验。PR合入主仓库后，队友从最新main继续集成；后续修改应从最新main新建分支，避免继续使用已关闭的PR。
 
 ## 获取主仓库的新进展
 
